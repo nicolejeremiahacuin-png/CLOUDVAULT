@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">Your Secured Cloud Vault</h2>
+        <a href="{% url 'add_file' %}" class="btn btn-dark btn-md rounded-3 fw-bold px-4">+ Upload Asset</a>
+    </div>
+
+    {% if files %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for file in files %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="card-title fw-bold text-truncate mb-3">{{ file.title }}</h5>
+                                <p class="text-muted small">Uploaded by: {{ file.user.username }}</p>
+                            </div>
+                            
+                            <div class="d-flex gap-2 mt-3">
+                                <a href="{% url 'file_detail' file.pk %}" class="btn btn-outline-secondary btn-sm rounded-2 w-100">View</a>
+                                <a href="{% url 'edit_file' file.pk %}" class="btn btn-outline-dark btn-sm rounded-2 w-100">Edit</a>
+                                <a href="{% url 'delete_file' file.pk %}" class="btn btn-outline-danger btn-sm rounded-2 w-100">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm mt-4">
+            <span style="font-size: 3rem;">📁</span>
+            <h4 class="fw-bold text-secondary mt-3">No files found</h4>
+            <p class="text-muted">Your vault workspace is empty. Click upload above to secure your first media file.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

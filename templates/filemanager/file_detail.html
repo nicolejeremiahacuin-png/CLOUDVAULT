@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-5">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                    <h2 class="fw-bold text-dark mb-0">{{ file.title }}</h2>
+                    <span class="badge bg-dark px-3 py-2 rounded-pill">Owner: {{ file.user.username }}</span>
+                </div>
+
+                <div class="text-center bg-light p-4 rounded-3 mb-4 border border-secondary-subtle">
+                    {% if file.document.url %}
+                        <img src="{{ file.document.url }}" alt="{{ file.title }}" class="img-fluid rounded-3 shadow-sm" style="max-height: 400px; object-fit: contain;">
+                    {% else %}
+                        <div class="py-5">
+                            <span style="font-size: 4rem;">📁</span>
+                            <p class="text-muted mt-2">No preview available for this document format.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary px-4 rounded-3 fw-bold">
+                        ← Back to Dashboard
+                    </a>
+                    
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'edit_file' file.pk %}" class="btn btn-dark px-4 rounded-3 fw-bold">
+                            Edit Title
+                        </a>
+                        <a href="{% url 'delete_file' file.pk %}" class="btn btn-danger px-4 rounded-3 fw-bold">
+                            Delete Permanent
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
